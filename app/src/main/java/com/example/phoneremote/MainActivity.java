@@ -103,10 +103,7 @@ public class MainActivity extends Activity {
         contentLayout.removeAllViews();
         contentLayout.addView(makeText("Broken Phone Setup", 18, Color.parseColor("#0F172A")));
         contentLayout.addView(makeText(
-                "1. Start Receiver
-2. Start Screen Sharing & allow
-3. Enable Phone Remote in Accessibility
-4. Enter the IP below on your working phone",
+                "1. Start Receiver\n2. Start Screen Sharing & allow\n3. Enable Phone Remote in Accessibility\n4. Enter the IP below on your working phone",
                 14, Color.parseColor("#475569")));
 
         String accessState = RemoteAccessibilityService.instance != null ? "ON" : "OFF";
@@ -271,8 +268,7 @@ public class MainActivity extends Activity {
                 serverSocket = new ServerSocket();
                 serverSocket.setReuseAddress(true);
                 serverSocket.bind(new InetSocketAddress(PORT));
-                setStatus("Receiver running. IP: " + getLocalIpAddress() + "
-Waiting for controller...");
+                setStatus("Receiver running. IP: " + getLocalIpAddress() + "\nWaiting for controller...");
                 while (serverRunning) {
                     Socket socket = serverSocket.accept();
                     setStatus("Controller connected.");
